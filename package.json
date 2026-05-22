@@ -1,0 +1,30 @@
+{
+  "name": "contact-management-microservice",
+  "version": "1.0.0",
+  "description": "Cloud-Native Contact Management Microservice with CI/CD Pipeline",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest --testEnvironment=node --forceExit --detectOpenHandles"
+  },
+  "keywords": ["microservice", "docker", "kubernetes", "nodejs", "mongodb"],
+  "author": "Yukesh",
+  "license": "MIT",
+  "jest": {
+    "testTimeout": 30000
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.0",
+    "express": "^4.18.0",
+    "helmet": "^7.0.0",
+    "mongoose": "^8.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0",
+    "mongodb-memory-server": "^9.0.0",
+    "nodemon": "^3.0.0",
+    "supertest": "^6.0.0"
+  }
+}

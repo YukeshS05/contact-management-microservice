@@ -1,0 +1,39 @@
+# ─────────────────────────────────────────
+# MongoDB Service (Internal only)
+# ─────────────────────────────────────────
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo-service
+  namespace: contact-management
+  labels:
+    app: mongo
+spec:
+  selector:
+    app: mongo
+  ports:
+    - protocol: TCP
+      port: 27017
+      targetPort: 27017
+  type: ClusterIP
+
+---
+# ─────────────────────────────────────────
+# Contact App Service (External access)
+# ─────────────────────────────────────────
+apiVersion: v1
+kind: Service
+metadata:
+  name: contact-app-service
+  namespace: contact-management
+  labels:
+    app: contact-app
+spec:
+  selector:
+    app: contact-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+      nodePort: 30080
+  type: NodePort
